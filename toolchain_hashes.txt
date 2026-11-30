@@ -11,3 +11,6 @@ Date: Mon Nov 30 04:06:54 PM UTC 2026
 Result: DUAL-KERNEL VERIFIED (Lean + nanoda)
 Theorem: BZ.vonNeumannRH : RiemannHypothesis
 Axioms: propext, Quot.sound, Classical.choice
+Bundle: bz_rh_publication_bundle.tar.gz
+Bundle SHA-256: fed902446577bbde2bb69cf426cbe060afdb7b2dfab96a0517d655130f97b679
+Bundle size: 360519 bytes

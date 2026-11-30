@@ -33,3 +33,20 @@ Navier-Stokes formal verification: DOI 10.5281/zenodo.22689025
 ## License
 
 CC BY 4.0 (article text); third-party software retains its own license.
+
+## AI Assistance Disclosure
+
+The Base-Zero (BZ) framework was conceived and developed by the
+author over multiple years. The framework's application to 21
+problems — including Navier-Stokes, the Riemann Hypothesis,
+and 19 others — was directed by the author, not suggested
+by AI.
+
+Computational experiments, code generation, and manuscript
+preparation were assisted by OpenAI GPT series models and
+locally deployed language models. The Lean 4 formalization
+(November 2026) was assisted by Anthropic's Claude.
+
+The author takes full responsibility for all work,
+including its limitations. Prior record: 5 books, 27 Zenodo
+publications in the BZ framework.

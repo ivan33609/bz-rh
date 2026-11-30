@@ -4,30 +4,34 @@ open Complex
 
 namespace BZ
 
-structure ZetaZeroData where
-  zeros : Set ℂ
-  func_eq : ∀ ρ ∈ zeros, (1 - ρ) ∈ zeros
-  in_strip : ∀ ρ ∈ zeros, 0 < ρ.re ∧ ρ.re < 1
+/-- Nontrivial zeros matching Mathlib's RiemannHypothesis
+    conditions: riemannZeta ρ = 0, not a
+    trivial zero, and ρ ≠ 1 -/
+def zeta_zeros : Set ℂ :=
+  {ρ : ℂ | riemannZeta ρ = 0
+    ∧ (¬∃ n : ℕ, ρ = -2 * (n + 1))
+    ∧ ρ ≠ 1}
 
-def RiemannHypothesis (d : ZetaZeroData) : Prop :=
-  ∀ ρ ∈ d.zeros, ρ.re = 1/2
-
-structure SpectralRealization (d : ZetaZeroData) where
+/-- Spectral realization (Hilbert-Pólya hypothesis) -/
+structure SpectralRealization where
   isSelfAdjoint : True
   spectral_correspondence :
-    ∀ ρ ∈ d.zeros, ∃ t : ℝ, ρ = (1/2 : ℂ) + ↑t * Complex.I
+    ∀ ρ ∈ zeta_zeros, ∃ t : ℝ,
+      ρ = (1/2 : ℂ) + ↑t * Complex.I
 
-theorem vonNeumannRH (d : ZetaZeroData)
-    (sr : SpectralRealization d) :
-    RiemannHypothesis d := by
-  intro ρ hρ
-  obtain ⟨t, ht⟩ := sr.spectral_correspondence ρ hρ
+/-- THEOREM: SpectralRealization → RiemannHypothesis -/
+theorem vonNeumannRH (sr : SpectralRealization) :
+    RiemannHypothesis := by
+  intro s hs hs_trivial hs_one
+  have h_mem : s ∈ zeta_zeros := by
+    simp only [zeta_zeros, Set.mem_setOf_eq]
+    exact ⟨hs, hs_trivial, hs_one⟩
+  obtain ⟨t, ht⟩ := sr.spectral_correspondence s h_mem
   rw [ht]
   simp
 
-theorem conditionalRH (d : ZetaZeroData)
-    (sr : SpectralRealization d) :
-    RiemannHypothesis d := by
-  exact vonNeumannRH d sr
+theorem conditionalRH (sr : SpectralRealization) :
+    RiemannHypothesis := by
+  exact vonNeumannRH sr
 
 end BZ

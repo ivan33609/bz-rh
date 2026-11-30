@@ -1,10 +1,12 @@
 Building ComparatorChallenges.RiemannHypothesis
 ⚠ [8763/8763] Replayed ComparatorChallenges.RiemannHypothesis
-warning: ComparatorChallenges/RiemannHypothesis.lean:20:8: declaration uses `sorry`
-warning: ComparatorChallenges/RiemannHypothesis.lean:24:8: declaration uses `sorry`
+warning: ComparatorChallenges/RiemannHypothesis.lean:18:8: declaration uses `sorry`
+warning: ComparatorChallenges/RiemannHypothesis.lean:21:8: declaration uses `sorry`
 Build completed successfully (8763 jobs).
 Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, BZ.vonNeumannRH, BZ.conditionalRH, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from ComparatorChallenges.RiemannHypothesis
 Building BzRh.RH.ComparatorSolution
+⚠ [8763/8764] Replayed BzRh.RH.Foundations
+warning: BzRh/RH/Foundations.lean:27:27: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
 Build completed successfully (8764 jobs).
 Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, BZ.vonNeumannRH, BZ.conditionalRH, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from BzRh.RH.ComparatorSolution
 Running nanoda kernel on solution

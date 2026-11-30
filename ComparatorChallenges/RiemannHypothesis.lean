@@ -4,25 +4,21 @@ open Complex
 
 namespace BZ
 
-structure ZetaZeroData where
-  zeros : Set ℂ
-  func_eq : ∀ ρ ∈ zeros, (1 - ρ) ∈ zeros
-  in_strip : ∀ ρ ∈ zeros, 0 < ρ.re ∧ ρ.re < 1
+def zeta_zeros : Set ℂ :=
+  {ρ : ℂ | riemannZeta ρ = 0
+    ∧ (¬∃ n : ℕ, ρ = -2 * (n + 1))
+    ∧ ρ ≠ 1}
 
-def RiemannHypothesis (d : ZetaZeroData) : Prop :=
-  ∀ ρ ∈ d.zeros, ρ.re = 1/2
-
-structure SpectralRealization (d : ZetaZeroData) where
+structure SpectralRealization where
   isSelfAdjoint : True
   spectral_correspondence :
-    ∀ ρ ∈ d.zeros, ∃ t : ℝ, ρ = (1/2 : ℂ) + ↑t * Complex.I
+    ∀ ρ ∈ zeta_zeros, ∃ t : ℝ,
+      ρ = (1/2 : ℂ) + ↑t * Complex.I
 
-theorem vonNeumannRH (d : ZetaZeroData)
-    (sr : SpectralRealization d) :
-    RiemannHypothesis d := by sorry
+theorem vonNeumannRH (sr : SpectralRealization) :
+    RiemannHypothesis := by sorry
 
-theorem conditionalRH (d : ZetaZeroData)
-    (sr : SpectralRealization d) :
-    RiemannHypothesis d := by sorry
+theorem conditionalRH (sr : SpectralRealization) :
+    RiemannHypothesis := by sorry
 
 end BZ

@@ -32,9 +32,8 @@ theorem gaussian_growth_off_critical
   intro Λ hΛ
   sorry
 
-theorem positivityGrowthRH (d : ZetaZeroData)
-    (h_pos : True) (h_growth : True) :
-    RiemannHypothesis d := by
+theorem positivityGrowthRH (h_pos : True) (h_growth : True) :
+    RiemannHypothesis := by
   sorry
 
 end BZ

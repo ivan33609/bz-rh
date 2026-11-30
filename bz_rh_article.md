@@ -1,8 +1,8 @@
-﻿# BZ-RH: A Machine-Verified Conditional Theorem for the Riemann Hypothesis
+# BZ-RH: A Machine-Verified Conditional Theorem for the Riemann Hypothesis
 
 **Ivan Silva** | ORCID: 0009-0005-2284-8891 | Carlonoscopen, LLC
 
-**CJCI** V1IssXX-2026-002 | November 30, 2026 | v1.3 FINAL
+**CJCI** V1I26-2026-002 | November 30, 2026 | v1.3 FINAL
 
 Review status: Self-assessed | License: CC BY 4.0
 Evidence DOI: 10.5281/zenodo.24691023

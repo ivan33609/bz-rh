@@ -1,0 +1,27 @@
+name = "bz_rh"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["BzRh"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.0-rc2"
+
+[[require]]
+name = "Comparator"
+scope = "leanprover"
+rev = "v4.34.0-rc2"
+
+[[lean_lib]]
+name = "BzRh"
+
+[[lean_lib]]
+name = "ComparatorChallenges"
+globs = ["ComparatorChallenges.+"]

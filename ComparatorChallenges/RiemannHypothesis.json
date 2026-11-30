@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.RiemannHypothesis",
+  "solution_module": "BzRh.RH.ComparatorSolution",
+  "enable_nanoda": true,
+  "theorem_names": [
+    "BZ.vonNeumannRH",
+    "BZ.conditionalRH"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

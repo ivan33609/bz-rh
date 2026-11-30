@@ -1,0 +1,59 @@
+version: "v0.4"
+
+project:
+  name: "BZ_RH"
+  description: >-
+    A self-adjoint operator framework for the Riemann Hypothesis via the
+    Base-Zero (BZ) framework.
+  authors:
+    - "Ivan Silva"
+  license: "CC-BY-4.0"
+
+sources:
+  - title: "Self-Adjoint Operator Proof of RH via BZ"
+    authors: ["Ivan Silva"]
+    type: "manuscript"
+    location: "basezero_rh_ver1.3_rev3.tex"
+    relationship: "formalizes"
+  - title: "Prime-Power Operator Trace"
+    authors: ["Ivan Silva"]
+    type: "manuscript"
+    location: "proof_bundle_rev1.5_full_theorem_rev1.1.tex"
+    relationship: "formalizes"
+
+classification:
+  arxiv: ["math.NT", "math.FA"]
+  msc2020: ["11M26", "47A05"]
+
+status:
+  scope: "Conditional formalization."
+  sorry_count: 3
+  sorry_in_definitions: 0
+  main_results:
+    - description: "Strategy 2: von Neumann spectral condition"
+      declaration: "BZ.vonNeumannRH"
+      file: "BzRh/RH/Strategy2.lean"
+      sorry_count: 1
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "ComparatorChallenges/RiemannHypothesis.json"
+    - description: "Strategy 1: positivity + growth"
+      declaration: "BZ.positivityGrowthRH"
+      file: "BzRh/RH/Strategy1.lean"
+      sorry_count: 2
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "ComparatorChallenges/RiemannHypothesis.json"
+
+alignment:
+  namespaces: ["BZ"]
+  statements:
+    - source: "Theorem 2: Critical-line condition"
+      lean: "BZ.positivityGrowthRH"
+      module: "BzRh.RH.Strategy1"
+      status: "in_progress"
+    - source: "Theorem 11: von Neumann condition"
+      lean: "BZ.vonNeumannRH"
+      module: "BzRh.RH.Strategy2"
+      status: "in_progress"
+
+acknowledgements: >-
+  Thank you to Lean 4, Mathlib, Comparator, lean4export, nanoda, landrun.

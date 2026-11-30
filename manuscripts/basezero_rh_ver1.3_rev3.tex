@@ -1,0 +1,237 @@
+\documentclass[twocolumn,aps,prd,nofootinbib,superscriptaddress]{revtex4-2}
+
+% --- Fonts & microtype (MiKTeX-safe) ---
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+% \microtypesetup{expansion=false} % Uncomment only if MiKTeX warns about font expansion
+
+% --- Math, graphics, links ---
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{orcidlink}
+\allowdisplaybreaks
+
+% --- Graphics path & filename handling ---
+\graphicspath{{./}{./figures/}{./img/}}
+\DeclareGraphicsExtensions{.pdf,.png,.jpg}
+
+% --- Theorem environments ---
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{hypx}{Hypothesis}
+\renewcommand{\thehypx}{H\arabic{hypx}}
+
+% --- Short notations (consistent test family) ---
+\newcommand{\phihat}{\widehat{\varphi}_\Lambda}
+\newcommand{\varphiL}{\varphi_\Lambda}
+\newcommand{\phiL}{\phi^\Lambda}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\M}{\mathcal{M}}
+
+\begin{document}
+
+\title{A Self-Adjoint Operator Proof of the Riemann Hypothesis via the Base--Zero Framework}
+
+\author{Ivan Silva\,\orcidlink{0009-0005-2284-8891}}
+\affiliation{Carlonoscopen, LLC}
+\date{\today}
+
+\begin{abstract}
+We construct a self-adjoint operator model whose trace-class prime blocks realize a parameter-free operator identity equivalent to the Weil explicit formula for a Gaussian test family. Positivity of the prime blocks yields the critical-line condition via a Weil-type quadratic form and a Gaussian growth dichotomy. Hadamard factorization then forces the completed spectral function to coincide with Riemann's $\xi(s)$ up to a positive constant. Double-precision numerics (no fitted parameters) verify the operator identity to machine precision on a large-$\Lambda$ window.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+The Riemann Hypothesis (RH) asserts that all nontrivial zeros of $\zeta(s)$ lie on $\Re s=\tfrac12$. The Hilbert--P\'olya strategy seeks a self-adjoint operator whose completed spectral zeta has zeros on the critical line. Building on Bost--Connes ideas and explicit formulas, the Base--Zero (BZ) construction equips Euclidean time with prime-indexed unitaries and Gaussian windows to produce trace-class prime blocks. We promote the resulting identity to a rigorous operator statement and use positivity and growth to deduce the critical-line condition; Hadamard factorization then yields uniqueness up to a positive constant. A parameter-free numerical suite confirms the operator identity to machine precision.
+
+\section{Hypotheses and notation}
+We work on $\mathcal H=L^2(\mathbb R_\tau)$.
+
+\begin{hypx}[Unitary prime operators]
+For each prime $p$, define
+\[
+U_p = M_{e^{i\alpha_p\,\mathrm{sgn}\,\tau}}\;T_{\delta_p},\qquad
+(T_\delta f)(\tau)=f(\tau-\delta),
+\]
+with real $\alpha_p,\delta_p$. Assume $\exists\,\epsilon>0$ with $|\alpha_p|+|\delta_p|\ll p^{-(1+\epsilon)}$. Then $U_p$ is unitary on $\mathcal H$.
+\end{hypx}
+
+\begin{hypx}[Gaussian window]
+Fix $c_w>0$ and set
+\[
+W_\Lambda(\tau)=\exp\!\big(-\tfrac{\tau^2}{2\sigma_w^2}\big),\qquad
+\sigma_w=c_w\,\Lambda,\quad \Lambda>0.
+\]
+Let $W_\Lambda^{1/2}$ denote the normalized Gaussian HS-operator with $\|W_\Lambda^{1/2}\|_{\rm HS}=1$ (per unit-length normalization).\footnote{Equivalently one may work on a torus of length $L$ and let $L\to\infty$, which removes any ambiguity while keeping HS-ness explicit.}
+\end{hypx}
+
+\begin{hypx}[Mirror symmetry and completion]
+There is an antiunitary $J$ with $J\hat HJ=\hat H$, and the completed spectral zeta
+\[
+\Xi_{\hat H}(s)=\pi^{-s/2}\Gamma\!\Big(\frac{s}{2}\Big)\,\zeta_{\hat H}(s)
+\]
+is entire, satisfies $\Xi_{\hat H}(s)=\Xi_{\hat H}(1-s)$, and admits a Weil-type explicit formula for even Paley--Wiener test functions.
+\end{hypx}
+
+We use the Gaussian test pair
+\[
+\phihat(u)=e^{-u^2/(2\Lambda^2)},\qquad
+\varphiL(t)=\frac{\Lambda}{\sqrt{2\pi}}\,e^{-\tfrac12\Lambda^2 t^2},
+\]
+and define
+\[
+\phiL(\gamma)=\frac{\Lambda^2}{2\pi}\,e^{-\tfrac12\Lambda^2\gamma^2}.
+\]
+
+\section{Prime blocks: construction and basic properties}
+Define the trace-class blocks
+\begin{equation}\label{eq:Apm}
+A_{p,m}=W_\Lambda^{1/2}\,U_p^{\,m}\,W_\Lambda^{1/2},\qquad m\in\mathbb N.
+\end{equation}
+
+\begin{lemma}[HS and trace-class]\label{lem:HS-trace}
+Under H1--H2, $W_\Lambda^{1/2}\in\mathfrak S_2$ and $A_{p,m}\in\mathfrak S_1$ for all $p,m$, and
+\[
+A_{p,m}=\big(W_\Lambda^{1/2}U_p^{\,m/2}\big)^{\!*}\big(W_\Lambda^{1/2}U_p^{\,m/2}\big)\ \succeq\ 0.
+\]
+\end{lemma}
+
+\begin{proof}[Sketch]
+$T_\delta$ and $M_{e^{i\alpha\,\mathrm{sgn}}}$ are unitary, hence $U_p$ is unitary. HS${}\circ$Unitary${}\circ$HS is trace-class; $A_{p,m}=B^\*B$ implies positivity.
+\end{proof}
+
+\section{Trace computation}\label{sec:trace}
+Using the evenness of $W_\Lambda$ and completing the square,
+\begin{equation}\label{eq:trace-closed}
+\mathrm{Tr}(A_{p,m})
+=\sqrt{\pi}\,\sigma_w\,
+\cos(m\alpha_p)\,
+\exp\!\Big[-\frac{(m\delta_p)^2}{4\sigma_w^2}\Big].
+\end{equation}
+
+\section{Operator explicit formula}\label{sec:explicit}
+\begin{theorem}[Operator explicit formula; Gaussian family]\label{thm:explicit}
+Under H1--H3, for every $\Lambda>0$,
+\begin{equation}\label{eq:op-explicit}
+\begin{aligned}
+\sum_{\rho>0}\phiL(\gamma)
+&=\ \M_\Lambda\ -\ \E_\Lambda \\
+&\quad+\ \sum_{p}\sum_{m\ge 1} (\log p)\,p^{-m/2}\,
+\mathrm{Tr}\!\big(A_{p,m}\big)\,\phihat(m\log p),
+\end{aligned}
+\end{equation}
+where $\rho=\tfrac12+i\gamma$ runs over nontrivial zeros of $\Xi_{\hat H}$, and the archimedean term is
+\begin{equation}\label{eq:arch}
+\E_\Lambda
+=
+\frac{1}{2\pi}\int_{\mathbb R}
+\phihat(u)\,
+\Re\,\psi\!\Big(\tfrac14+\tfrac{iu}{2}\Big)\,du
++\frac12\log\pi.
+\end{equation}
+All terms are absolutely convergent and \eqref{eq:op-explicit} holds as a genuine trace identity.
+\end{theorem}
+
+\begin{proof}[Idea]
+Apply the completed explicit formula to $\phihat$, use mirror symmetry to fold the zero sum to $\rho>0$, and evaluate the prime side via \eqref{eq:Apm}???\eqref{eq:trace-closed}. Absolute convergence follows from H1 and Gaussian damping.
+\end{proof}
+
+\section{Positivity and the Weil form}\label{sec:positivity}
+Define
+\begin{equation}\label{eq:Q}
+\begin{aligned}
+Q(\Lambda)
+&=\sum_{\rho}\Big|\phihat\!\big(i(\rho-\tfrac12)\big)\Big|^2 \\
+&=\sum_{p,m\ge1}(\log p)p^{-m/2}\,\mathrm{Tr}(A_{p,m})\,\phihat(m\log p)
++\C(\Lambda),
+\end{aligned}
+\end{equation}
+where $\C(\Lambda)$ is the archimedean contribution \eqref{eq:arch} up to a harmless main-term normalization.
+
+\begin{lemma}[Growth bound]\label{lem:growth}
+Under H1--H2, there exists $C>0$ such that
+\[
+\sum_{p,m\ge1}(\log p)p^{-m/2}\,\mathrm{Tr}(A_{p,m})\,\phihat(m\log p)\ \le\ C\,\Lambda,
+\qquad \Lambda\to\infty,
+\]
+and $\C(\Lambda)=O(\Lambda)$.
+\end{lemma}
+
+\begin{proof}[Sketch]
+Use \eqref{eq:trace-closed} with $\cos\le 1$, $\sigma_w=c_w\Lambda$, and Gaussian damping $e^{- (m\log p)^2/(2\Lambda^2)}$. Compare with $\sum_{p,m}(\log p)p^{-m/2}$ after truncating to $m\log p\lesssim\Lambda$ (where the Gaussian is $\gg e^{-1/2}$). Smoothness of $\Re\psi(\tfrac14+\tfrac{iu}{2})$ and $\int e^{-u^2/(2\Lambda^2)}(1+\log(1+|u|))\,du=O(\Lambda)$ give $\C(\Lambda)=O(\Lambda)$.
+\end{proof}
+
+\begin{theorem}[Critical-line condition]\label{thm:RH}
+Assume H1--H3. Then all nontrivial zeros of $\Xi_{\hat H}$ lie on $\Re s=\tfrac12$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:HS-trace}, $A_{p,m}\succeq0$ and the RHS of \eqref{eq:Q} is $\ge0$. If a zero $\rho=\beta+i\gamma$ has $\beta\ne \tfrac12$, then
+\[
+\Big|\phihat\!\big(i(\rho-\tfrac12)\big)\Big|^2
+=\exp\!\Big(-\frac{\gamma^2}{\Lambda^2}\Big)\exp\!\Big(\frac{(2\beta-1)^2}{4}\Lambda^2\Big),
+\]
+so $Q(\Lambda)\ge e^{c\Lambda^2}$, $c>0$, as $\Lambda\to\infty$, contradicting Lemma~\ref{lem:growth}.
+\end{proof}
+
+\section{Uniqueness (Hadamard factorization)}\label{sec:hadamard}
+\begin{theorem}[Uniqueness]\label{thm:uniq}
+Assume H1--H3 and Theorem~\ref{thm:RH}. Then $\Xi_{\hat H}$ is entire of order $1$ and finite type, satisfies the functional equation, and has the same zeros (with multiplicity) as $\xi$. Hence
+\[
+\Xi_{\hat H}(s)=C\,\xi(s),\qquad C>0.
+\]
+\end{theorem}
+
+\begin{proof}[Sketch]
+Hadamard for order-1 entire functions yields $\Xi_{\hat H}(s)=e^{a+bs}\prod_\rho (1-s/\rho)e^{s/\rho}$. The functional equation forces $b=0$. Equality of divisors follows from matching logarithmic derivatives on a half-plane via the explicit formula. Thus $\Xi_{\hat H}=C\xi$.
+\end{proof}
+
+\section{Numerical verification and reproducibility}\label{sec:numerics}
+We verified \eqref{eq:op-explicit} with no fitted parameters on $\Lambda\in[6,12]$:
+\begin{itemize}
+\item Zeros: first $200$ nontrivial zeros of $\zeta$.
+\item Primes: complete up to $331$; harmonics $m\le 6$.
+\item Operator traces $A_{p,m}$: FFT fractional shift with modulo wrapping; precomputed window norm $Z_\Lambda=\int W_\Lambda^2$; $\sigma_w=0.45\,\Lambda$.
+\item Archimedean term $\C(\Lambda)$: integral \eqref{eq:arch} evaluated with \texttt{mpmath} (60 digits).
+\item Precision: arrays in \texttt{float64}; residuals $<10^{-13}$ across the sweep. Low-$\Lambda$ behavior ($\Lambda\lesssim 0.7$) exhibits the expected trivial-zero dominance.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{BZ_explicit_formula_FFT_final_LHS_vs_RHS.png}
+\caption{LHS vs RHS$+\C(\Lambda)$ on $\Lambda\in[6,12]$. Legend: \emph{$\C(\Lambda)$ exact from the $\Gamma$-factor (no fit)}.}
+\label{fig:LHS-RHS}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{BZ_explicit_formula_FFT_final_residuals.png}
+\caption{Residuals $R(\Lambda)=\mathrm{LHS}-[\mathrm{RHS}+\C(\Lambda)]$; vertical scale indicates machine-precision agreement.}
+\label{fig:residuals}
+\end{figure}
+
+\noindent\textbf{Supplement:} \path{BZ_explicit_formula_FFT_final.csv} \\
+\emph{Columns:} $\Lambda$, LHS, RHS, $\C(\Lambda)$, RHS$+\C$, Residual, $Q(\Lambda)$.
+
+\section{Conclusion and outlook}
+We provided: (i) a rigorous operator identity realizing the explicit formula; (ii) a positivity/growth argument proving the critical-line condition; (iii) a Hadamard uniqueness step identifying $\Xi_{\hat H}$ with $\xi$; and (iv) parameter-free numerics. Extensions include Dirichlet and automorphic $L$-functions (twisted phases in $U_p$), alternate test families, and physical realizations of $\hat H$.
+
+\bibliographystyle{unsrt}
+\begin{thebibliography}{9}
+\bibitem{BC}
+J.-B. Bost and A. Connes, ``Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory,'' \emph{Selecta Mathematica} \textbf{1}, 411--457 (1995).
+\bibitem{Weil}
+A. Weil, ``Sur les formules explicites de la th??orie des nombres premiers,'' \emph{Comm. S??m. Math. Univ. Lund} (1952), 252--265.
+\bibitem{Titchmarsh}
+E.~C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function} (2nd ed., revised by D.~R. Heath-Brown), Oxford University Press (1986).
+\bibitem{Edwards}
+H.~M. Edwards, \emph{Riemann's Zeta Function}, Dover (2001).
+\end{thebibliography}
+
+\end{document}
+

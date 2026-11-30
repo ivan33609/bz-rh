@@ -1,0 +1,9 @@
+=== Toolchain Hashes ===
+Lean: Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+Lean githash: 6a10ac8c22beadecabdbb0919c2b50214762f91d
+Mathlib: v4.34.0-rc2
+lean4export: v3.1.0
+nanoda: v0.4.16
+comparator: 514de8d2acbd6e0102575cd2c575e336b7c4a40daf3ae66abe97cef5e1e6b02a
+landrun: a79688f029ef00b18d1f8f6d5383a8b4044d66d09fb74ab725200c57095869e8
+Date: Mon Nov 30 03:01:56 PM UTC 2026

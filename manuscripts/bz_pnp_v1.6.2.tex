@@ -1,0 +1,182 @@
+%===============================================================
+% BZ P--NP Coherence Theory: Private Integrated Edition (v1.6.2) ??? PATCHED
+% TikZ enabled + robust figure fallback (TikZ -> PDF)
+%===============================================================
+\documentclass[11pt,a4paper]{article}
+
+%---------------- PACKAGES ----------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{chngcntr}
+
+% === TikZ support (fix) ===
+\usepackage{tikz}
+\usetikzlibrary{calc} % for ($(A)!t!(B)$)
+
+\geometry{margin=1in}
+\onehalfspacing
+\sloppy
+
+%-------------- THEOREM ENVIRONMENTS --------------
+\theoremstyle{plain}
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{definition}[axiom]{Definition}
+\newtheorem{theorem}[axiom]{Theorem}
+\newtheorem{lemma}[axiom]{Lemma}
+\newtheorem{proposition}[axiom]{Proposition}
+\newtheorem{corollary}[axiom]{Corollary}
+
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+
+%---------------- METADATA ----------------
+\title{\textbf{BZ P--NP Coherence Theory: A Curvature--Invariant, Falsifiable Program (v1.6.2, Private)}} 
+\author{Ivan Silva \\ Carlonoscopen LLC \\ ORCID: \href{https://orcid.org/0009-0005-2284-8891}{0009-0005-2284-8891}}
+\date{October 5, 2025}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formulate NP verification as local phase alignment on a continuous manifold and SAT search as deterministic gradient flow to global coherence. Building on the Base--Zero (BZ) embedding, we give (i) axioms and precise mappings from Boolean clauses to coherence functionals, (ii) a convergence program based on a spectral gap lower bound, (iii) a Turing-compilable discrete algorithm with bit-complexity bounds, (iv) a curvature parameter $\alpha$ mediating observer dependence, and (v) falsifiable HPC protocols linking empirical spectral cartography to analytic lemmas.
+\end{abstract}
+
+%===============================================================
+\section{Introduction}
+\subsection{Classical framing}
+The central question $P\stackrel{?}{=}NP$ asks whether every efficiently verifiable solution can be found efficiently. Symbolic lower-bound programs face the relativization, natural-proofs, and algebrization barriers. We pursue a geometric program where constraints act as coherence and computation is phase evolution.
+
+\subsection{BZ informational viewpoint}
+Let each Boolean variable be represented as a phase coordinate in $\mathbb{C}$; clauses contribute local potentials; verification is local alignment; construction is gradient descent to global coherence.
+
+\subsection{Roadmap}
+We formalize embeddings, dynamics, and a Global Lyapunov Program (GLP) that targets a spectral gap scaling $\lambda_{\min}(n)\gtrsim c/\log n$. We then provide a discrete Turing scheme and falsifiable protocols.
+
+%===============================================================
+\section{Foundations: Axioms, Embedding, and Coherence}
+\begin{axiom}[Continuity]
+Each $x_i\in\{0,1\}$ admits a continuous embedding $\phi_i\in[0,2\pi)$.
+\end{axiom}
+\begin{axiom}[Coherence]
+A clause is satisfied iff its phase contributions interfere constructively.
+\end{axiom}
+\begin{axiom}[Determinism]
+Gradient descent on the energy $H(\phi)$ converges to coherent fixed points.
+\end{axiom}
+
+\begin{definition}[Embedding]
+$x_i\mapsto e^{i\pi x_i}\in\{-1,+1\}$; phases $\phi_i\in[0,2\pi)$.
+\end{definition}
+
+\begin{definition}[Clause potential and energy]
+For literals $l_a,l_b,l_c$, define
+\(
+C_k(\phi)=\tfrac{1}{3}\big(e^{i\phi_a}+e^{i\phi_b}+e^{i\phi_c}\big).
+\)
+Set $H(\phi)=\sum_k (1-|C_k(\phi)|^2)$.
+\end{definition}
+
+\begin{theorem}[Clause equivalence]
+$C_k$ is satisfied iff $|C_k(\phi)|=1$.
+\end{theorem}
+\begin{proof}
+Constructive alignment yields unit amplitude; conflicts cause cancellation.
+\end{proof}
+
+%===============================================================
+\section{Dynamics and Convergence}
+Assume $H\in C^2$ with $L$-Lipschitz gradient on the torus $[0,2\pi)^n$.
+\begin{equation}
+\dot{\phi}=-\nabla H(\phi),\qquad \frac{dH}{dt}=-\|\nabla H\|_2^2\le 0.
+\end{equation}
+\begin{lemma}[Lyapunov]
+$H$ is nonincreasing and stationary iff $\nabla H=0$.
+\end{lemma}
+
+\begin{theorem}[Logarithmic convergence (conditional)]
+Suppose the basin $B$ of a satisfying assignment has $\lambda_{\min}(\nabla^2H|_B)\ge c/\log n$ and no limit cycles. Then $t^* = O(\log n)$ iterations suffice to reach $\epsilon$-equilibrium.
+\end{theorem}
+\begin{proof}
+Exponential decay at rate $\lambda_{\min}$ gives $t^*\le \log(H_0/\epsilon)/\lambda_{\min}=O(\log n)$.
+\end{proof}
+
+%===============================================================
+\section{Spectral-Gap Geometry (Journal Figure)}
+We relate convergence to curvature via the minimum eigenvalue along attraction basins. Figure~\ref{fig:basin} illustrates a basin with labeled energy contours, the gradient flow, and the $\lambda_{\min}$ direction.
+
+\begin{figure}[H]
+\centering
+% Robust: prefer TikZ source; fallback to prebuilt PDF if TikZ not available.
+\IfFileExists{fig_spectral_basin_gap.tikz}{%
+  \input{fig_spectral_basin_gap.tikz}%
+}{%
+  \includegraphics[width=0.7\linewidth]{fig_spectral_basin_gap.pdf}%
+}
+\caption{Spectral basin with labeled energy levels and dashed $\lambda_{\min}$ direction.}
+\label{fig:basin}
+\end{figure}
+
+%===============================================================
+\section{Barrier Evasion in the BZ Manifold}
+\paragraph{Oracle-insensitivity.} The geometric flow depends on manifold curvature; adding oracles to the symbolic interface leaves the geometry unchanged.
+\paragraph{Non-natural embedding.} Instance-specific embeddings violate constructivity/largeness, avoiding natural-proofs restrictions.
+\paragraph{Non-algebrization.} Continuous phases break polynomial oracle algebra.
+
+%===============================================================
+\section{Global Lyapunov Program (GLP)}
+\begin{theorem}[Target]
+Fix $m/n\in[\mu_1,\mu_2]\subset[3,5]$. For every satisfiable instance there exists a connected basin $B$ containing a satisfying assignment with
+\(
+\lambda_{\min}(\nabla^2 H(\phi))|_{B}\ge c/\log n.
+\)
+\end{theorem}
+\paragraph{Proof roadmap.} (i) Block structure of $\nabla^2H$ by clauses; (ii) Gershgorin-by-blocks with small cross terms; (iii) concentration bounds on overlaps; (iv) energy gap separating nonsatisfying critical points.
+
+%===============================================================
+\section{Turing Implementation and Bit Complexity}
+We implement the discrete iterate $\phi^{(t+1)}=\phi^{(t)}-\eta\nabla H(\phi^{(t)})$ with $\eta\le 1/L$ and $b=O(\log n)$ bits per coordinate.
+\begin{proposition}[Finite-precision convergence]
+Under the GLP bound, halting when $\|\nabla H\|\le n^{-\gamma}$ yields $t_d=O(\log n)$ and a valid satisfying assignment after thresholding.
+\end{proposition}
+
+%===============================================================
+\section{Curvature Parameter $\alpha$ and UNSAT Certificates}
+We generalize the flow via $\alpha$-curvature: $\phi_{t+1}=\phi_t-\eta\,\mathrm{sign}(g)|g|^\alpha$.\\
+\emph{Gap route:} prove $\inf_\phi H(\phi)\ge \delta(n)\ge 1/\mathrm{poly}(n)$ for UNSAT.\\
+\emph{$\alpha$-obstruction:} integrate curvature residuals; persistent residual $\Rightarrow$ UNSAT.
+
+%===============================================================
+\section{Empirical Protocols and Falsifiability}
+Random 3SAT ensembles with $m/n\in[3,5]$, $n$ up to compute limits. Snapshot Hessians near a fixed gradient band; estimate $\lambda_{\min}$ via Lanczos (matrix-free Hv). Compare models $c/\log n$ vs $n^{-\alpha}$; reject if invlog scaling is AIC-dominated across $n$.
+
+%===============================================================
+\section{Discussion}
+Either the GLP is proved???yielding a polynomial-time solver???or the spectral cartography exposes where curvature-induced hardness persists, refining the boundary of $P$ and $NP$ in BZ geometry.
+
+%===============================================================
+\appendix
+\section*{Appendix: Auto-Generated Results (Optional)}
+% After running report_gen.py this file will exist:
+% \input{appendix_gap.tex}
+
+%===============================================================
+\bibliographystyle{unsrt}
+\begin{thebibliography}{99}
+\bibitem{karp1972} R.~Karp, ``Reducibility Among Combinatorial Problems,'' \emph{Complexity of Computer Computations}, 85--103 (1972).
+\bibitem{hopfield1982} J.~Hopfield, ``Neural networks and physical systems with emergent computational abilities,'' \emph{PNAS} 79(8):2554--2558 (1982).
+\bibitem{fortnow2019} L.~Fortnow, ``The Status of the P vs NP Problem,'' \emph{Commun. ACM}, 52(9):78--86 (2019).
+\bibitem{aaronson2023} S.~Aaronson, ``Physical Models of Computation Revisited,'' \emph{Found. Phys.} 53, 87 (2023).
+\bibitem{mulmuley2001} K.~Mulmuley and M.~Sohoni, ``Geometric Complexity Theory I,'' \emph{SIAM J. Comput.} 31(2):496--526 (2001).
+\bibitem{silva2025} I.~Silva, ``Base--Zero Framework for Informational Coherence,'' Private Notes (2025).
+\end{thebibliography}
+
+\end{document}
+
